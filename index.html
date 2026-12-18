@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة درس سرعة التفاعل الكيميائي</title>
+<style>
+:root{
+  --orange:#E8590C; --orange-dark:#C2410C; --amber:#F5A524;
+  --charcoal:#2B2B2B; --charcoal2:#3F3F46; --cream:#FFF7EF; --cream2:#FDEFE2;
+  --teal:#0E7490; --green:#15803D; --red:#B91C1C; --grey:#6B7280; --white:#fff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:Tahoma,"Segoe UI",Arial,sans-serif;
+  background:var(--cream); color:var(--charcoal);
+  direction:rtl; line-height:1.7; font-size:17px;
+}
+a{color:var(--orange-dark)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 60px}
+header.top{
+  background:var(--charcoal); color:#fff; padding:26px 0 22px;
+  border-bottom:6px solid var(--orange);
+}
+header.top .wrap{padding-bottom:0}
+.brand{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand h1{margin:0;font-size:30px;letter-spacing:-.2px}
+.brand .sub{margin:6px 0 0;color:#FFE8D6;font-size:16px}
+.names{text-align:left;font-size:14px;line-height:1.9;color:#E7E5E4}
+.names b{color:var(--amber);font-size:16px}
+.pill{display:inline-block;background:var(--orange);color:#fff;border-radius:999px;padding:3px 14px;font-size:13px;font-weight:bold}
+nav.tabs{
+  position:sticky;top:0;z-index:20;background:var(--cream2);
+  border-bottom:2px solid #F3D9C2;margin-bottom:26px;
+}
+nav.tabs .wrap{display:flex;gap:8px;padding:10px 18px}
+nav.tabs button{
+  font-family:inherit;font-size:16px;font-weight:bold;cursor:pointer;
+  border:2px solid transparent;background:#fff;color:var(--charcoal);
+  padding:9px 20px;border-radius:12px;transition:.15s;
+}
+nav.tabs button:hover{border-color:var(--amber)}
+nav.tabs button.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+section.page{display:none}
+section.page.active{display:block}
+h2.sec{
+  font-size:24px;margin:34px 0 12px;padding:10px 16px;background:var(--orange);
+  color:#fff;border-radius:10px;
+}
+h3.sub{font-size:20px;color:var(--orange-dark);margin:22px 0 8px;border-right:6px solid var(--orange);padding-right:10px}
+p{margin:10px 0}
+ul.pts{margin:8px 0;padding-right:22px}
+ul.pts li{margin:6px 0}
+.card{
+  background:#fff;border:1px solid #F0E3D6;border-radius:14px;padding:16px 18px;margin:14px 0;
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+}
+.card.accent{border-right:6px solid var(--orange)}
+.card.teal{border-right:6px solid var(--teal)}
+.card.amber{border-right:6px solid var(--amber)}
+.grid{display:grid;gap:14px}
+.grid.g2{grid-template-columns:1fr 1fr}
+.grid.g3{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:820px){.grid.g2,.grid.g3{grid-template-columns:1fr}}
+.card h4{margin:0 0 6px;font-size:18px;color:var(--orange-dark)}
+table{width:100%;border-collapse:collapse;margin:14px 0;background:#fff;border-radius:12px;overflow:hidden}
+th{background:var(--charcoal);color:#fff;font-size:15px;padding:10px 12px;text-align:right}
+td{padding:10px 12px;border-bottom:1px solid #F1E7DC;font-size:15px;vertical-align:top}
+tr:nth-child(even) td{background:var(--cream)}
+.formula{
+  background:var(--charcoal);color:#fff;border-radius:14px;padding:18px 22px;
+  text-align:center;font-size:24px;font-weight:bold;margin:16px 0;letter-spacing:.5px;
+  font-family:Tahoma,Arial,sans-serif;direction:ltr;
+}
+.formula .ar{direction:rtl;font-size:18px;color:#FFE8D6;margin-top:8px;letter-spacing:0}
+.note{background:var(--cream2);border:1px solid #F3D9C2;border-radius:12px;padding:14px 16px;margin:14px 0}
+.note b{color:var(--orange-dark)}
+figure{margin:18px 0;text-align:center}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:14px;color:var(--grey);margin-top:6px}
+/* quiz */
+.q{background:#fff;border:1px solid #F0E3D6;border-radius:14px;padding:16px 18px;margin:14px 0}
+.q .qtext{font-weight:bold;font-size:18px;margin-bottom:10px}
+.opt{
+  display:block;width:100%;text-align:right;font-family:inherit;font-size:16px;cursor:pointer;
+  background:var(--cream);border:2px solid #EFE1D4;border-radius:10px;padding:11px 14px;margin:8px 0;
+  transition:.12s;color:var(--charcoal);
+}
+.opt:hover{border-color:var(--amber)}
+.opt.correct{background:#E8F5EC;border-color:var(--green);color:#14532D;font-weight:bold}
+.opt.wrong{background:#FDECEC;border-color:var(--red);color:#7F1D1D}
+.opt:disabled{cursor:default}
+.exp{display:none;margin-top:10px;background:var(--cream2);border-right:5px solid var(--teal);border-radius:8px;padding:10px 14px;font-size:15px}
+.exp.show{display:block}
+.scorebar{
+  background:var(--charcoal);color:#fff;border-radius:14px;padding:16px 20px;margin:16px 0;
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-weight:bold
+}
+.scorebar .big{font-size:26px;color:var(--amber)}
+button.btn{
+  font-family:inherit;font-size:16px;font-weight:bold;cursor:pointer;border:none;border-radius:12px;
+  padding:12px 24px;background:var(--orange);color:#fff;
+}
+button.btn:hover{background:var(--orange-dark)}
+button.btn.ghost{background:#fff;color:var(--orange-dark);border:2px solid var(--orange)}
+/* game */
+.gwrap{background:#fff;border:1px solid #F0E3D6;border-radius:16px;padding:20px;margin:14px 0}
+.ghud{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;font-weight:bold;margin-bottom:14px}
+.ghud div{background:var(--cream2);border-radius:10px;padding:8px 16px}
+.ghud .v{color:var(--orange-dark);font-size:20px}
+.gcard{
+  background:var(--charcoal);color:#fff;border-radius:16px;padding:34px 20px;text-align:center;
+  font-size:26px;font-weight:bold;min-height:130px;display:flex;align-items:center;justify-content:center;
+}
+.gbtns{display:flex;gap:14px;margin-top:16px}
+.gbtns button{
+  flex:1;font-family:inherit;font-size:19px;font-weight:bold;cursor:pointer;border:none;border-radius:14px;
+  padding:18px 10px;color:#fff;
+}
+.gbtns .up{background:var(--green)}
+.gbtns .down{background:var(--red)}
+.gbtns button:disabled{opacity:.45;cursor:default}
+.gbar{height:10px;background:#EFE1D4;border-radius:999px;overflow:hidden;margin:14px 0}
+.gbar i{display:block;height:100%;background:var(--orange);width:100%;transition:width .3s linear}
+.gmsg{text-align:center;font-weight:bold;font-size:17px;min-height:28px;margin-top:8px}
+.gmsg.ok{color:var(--green)}
+.gmsg.no{color:var(--red)}
+footer.bottom{border-top:2px solid #F3D9C2;margin-top:40px;padding-top:16px;color:var(--grey);font-size:14px;text-align:center}
+@media print{nav.tabs{display:none}section.page{display:block!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div>
+        <span class="pill">العلوم — الصف الثالث الإعدادي</span>
+        <h1>سرعة التفاعل الكيميائي</h1>
+        <p class="sub">العوامل المؤثرة على سرعة التفاعلات الكيميائية — الوحدة الأولى، الدرس الثاني</p>
+      </div>
+      <div class="names">
+        <b>إشراف الدكتور أحمد أبو الفضل</b><br>
+        طارق أيمن مصطفى محمد
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs"><div class="wrap">
+  <button class="active" data-tab="page-lesson" onclick="showTab('page-lesson')">الدرس</button>
+  <button data-tab="page-quiz" onclick="showTab('page-quiz')">الاختبار</button>
+  <button data-tab="page-game" onclick="showTab('page-game')">اللعبة</button>
+</div></nav>
+<div class="wrap">
+  <section class="page active" id="page-lesson">
+<h2 class="sec">1. ما سرعة التفاعل الكيميائي؟</h2>
+<p>تختلف التفاعلات الكيميائية في سرعتها اختلافًا كبيرًا: فبعضها يحدث في أجزاء من الثانية مثل احتراق الشمعة،
+وبعضها يستغرق دقائق مثل تفاعل الخارصين مع الحمض، وبعضها يحتاج شهورًا مثل صدأ الحديد،
+وبعضها يحتاج ملايين السنين مثل تكوّن البترول في باطن الأرض.</p>
+<div class="formula">سرعة التفاعل = التغير في التركيز ÷ الزمن
+  <div class="ar">هي التغير في تركيز المواد المتفاعلة أو المواد الناتجة في وحدة الزمن</div>
+</div>
+<div class="grid g2">
+  <div class="card accent"><h4>في بداية التفاعل</h4><p>تركيز المواد المتفاعلة في أعلى قيمة له، وتركيز النواتج صفر تقريبًا.</p></div>
+  <div class="card teal"><h4>مع مرور الزمن</h4><p>يقل تركيز المتفاعلات ويزيد تركيز النواتج حتى يكتمل التفاعل.</p></div>
+  <div class="card amber"><h4>وحدة القياس</h4><p>مول / (لتر × ثانية)، أي تغير التركيز في الثانية الواحدة.</p></div>
+  <div class="card"><h4>لماذا نهتم؟</h4><p>لأن التحكم في السرعة يعني التحكم في زمن الإنتاج وفساد المواد.</p></div>
+</div>
+
+<h2 class="sec">2. كيف نقيس سرعة التفاعل؟</h2>
+<ul class="pts">
+  <li><b>حجم غاز متصاعد:</b> نقيس الحجم كل فترة زمنية ثابتة، كما في تفاعل الخارصين مع الحمض.</li>
+  <li><b>نقصان الكتلة:</b> إذا تصاعد غاز فإن كتلة الوعاء تقل بمقدار الغاز المفقود.</li>
+  <li><b>تغير اللون أو العكارة:</b> نقيس زمن اختفاء علامة مرئية، مثل تعكر ماء الجير.</li>
+  <li><b>التوصيل الكهربي:</b> تغير عدد الأيونات في المحلول يغيّر قدرته على التوصيل.</li>
+</ul>
+<figure>
+<svg viewBox="0 0 620 300" role="img" aria-label="منحنى حجم الغاز مع الزمن">
+  <rect x="0" y="0" width="620" height="300" rx="14" fill="#FDEFE2"/>
+  <line x1="70" y1="30" x2="70" y2="245" stroke="#2B2B2B" stroke-width="2"/>
+  <line x1="70" y1="245" x2="580" y2="245" stroke="#2B2B2B" stroke-width="2"/>
+  <text x="46" y="26" font-size="13" font-family="Tahoma" fill="#6B7280">الحجم</text>
+  <text x="520" y="270" font-size="13" font-family="Tahoma" fill="#6B7280">الزمن</text>
+  <path d="M70 245 C120 120, 180 70, 260 55 C340 42, 420 40, 560 38" fill="none" stroke="#E8590C" stroke-width="4"/>
+  <path d="M70 245 C150 210, 240 180, 330 160 C420 142, 500 132, 570 128" fill="none" stroke="#0E7490" stroke-width="4" stroke-dasharray="9 7"/>
+  <text x="400" y="80" font-size="15" font-family="Tahoma" fill="#C2410C" font-weight="bold">مسحوق</text>
+  <text x="430" y="175" font-size="15" font-family="Tahoma" fill="#0E7490" font-weight="bold">قطعة</text>
+</svg>
+<figcaption>منحنى حجم الغاز المتصاعد مع الزمن: كلما زاد ميل المنحنى في بدايته كانت السرعة أكبر.</figcaption></figure>
+
+<h2 class="sec">3. نظرية التصادم وطاقة التنشيط</h2>
+<p>لكي يحدث التفاعل يجب أن تتصادم جزيئات المواد المتفاعلة. وليس كل تصادم ينتج تفاعلًا؛
+فالتصادم الفعّال هو الذي تمتلك فيه الجزيئات طاقة كافية (تساوي أو تزيد على <b>طاقة التنشيط</b>)
+وتكون فيه في اتجاه مناسب. أما التصادمات ضعيفة الطاقة أو الخاطئة الاتجاه فترتد الجزيئات فيها دون تفاعل.</p>
+<div class="note"><b>طاقة التنشيط:</b> أقل طاقة لازمة لبدء التفاعل الكيميائي.</div>
+<figure>
+<svg viewBox="0 0 620 300" role="img" aria-label="طاقة التنشيط">
+  <rect x="0" y="0" width="620" height="300" rx="14" fill="#FDEFE2"/>
+  <line x1="60" y1="30" x2="60" y2="255" stroke="#2B2B2B" stroke-width="2"/>
+  <line x1="60" y1="255" x2="580" y2="255" stroke="#2B2B2B" stroke-width="2"/>
+  <text x="46" y="26" font-size="13" font-family="Tahoma" fill="#6B7280">الطاقة</text>
+  <path d="M70 220 C160 210, 200 60, 300 60 C400 60, 430 200, 570 200" fill="none" stroke="#E8590C" stroke-width="4"/>
+  <path d="M70 220 C160 212, 210 130, 300 130 C390 130, 430 198, 570 200" fill="none" stroke="#0E7490" stroke-width="4" stroke-dasharray="9 7"/>
+  <line x1="300" y1="60" x2="300" y2="130" stroke="#F5A524" stroke-width="3" stroke-dasharray="5 5"/>
+  <text x="330" y="52" font-size="14" font-family="Tahoma" fill="#C2410C" font-weight="bold">بدون حفّاز</text>
+  <text x="330" y="152" font-size="14" font-family="Tahoma" fill="#0E7490" font-weight="bold">مع حفّاز</text>
+  <text x="150" y="290" font-size="13" font-family="Tahoma" fill="#6B7280">مسار التفاعل</text>
+</svg>
+<figcaption>الحفّاز يقلل ارتفاع الحاجز الطاقي، فتمر تصادمات أكثر إلى نواتج.</figcaption></figure>
+
+<h2 class="sec">4. العوامل المؤثرة على سرعة التفاعل</h2>
+<table>
+  <tr><th>العامل</th><th>التأثير</th><th>التفسير</th></tr>
+  <tr><td>طبيعة المواد</td><td>مواد أكثر نشاطًا تتفاعل أسرع</td><td>اختلاف النشاط وقوة الروابط</td></tr>
+  <tr><td>مساحة السطح</td><td>زيادتها تزيد السرعة</td><td>جزيئات أكثر معرّضة للتصادم</td></tr>
+  <tr><td>التركيز</td><td>زيادته تزيد السرعة</td><td>عدد أكبر من الجزيئات في الحجم نفسه</td></tr>
+  <tr><td>درجة الحرارة</td><td>ارتفاعها يزيد السرعة</td><td>طاقة حركة أعلى وتصادمات أكثر تجاوزًا لطاقة التنشيط</td></tr>
+  <tr><td>العوامل الحفّازة</td><td>تزيد السرعة دون استهلاك</td><td>تقليل طاقة التنشيط</td></tr>
+  <tr><td>الضغط (للغازات)</td><td>زيادته تزيد السرعة</td><td>تقليل الحجم يرفع التركيز</td></tr>
+</table>
+<figure>
+<svg viewBox="0 0 620 240" role="img" aria-label="مقارنة حركة الجزيئات">
+  <rect x="0" y="0" width="620" height="240" rx="14" fill="#FDEFE2"/>
+  <g>
+    <rect x="60" y="40" width="180" height="160" rx="10" fill="#fff" stroke="#2B2B2B" stroke-width="3"/>
+    <circle cx="100" cy="90" r="7" fill="#0E7490"/><circle cx="150" cy="70" r="7" fill="#E8590C"/>
+    <circle cx="190" cy="110" r="7" fill="#0E7490"/><circle cx="120" cy="140" r="7" fill="#E8590C"/>
+    <circle cx="170" cy="160" r="7" fill="#0E7490"/><circle cx="95" cy="175" r="7" fill="#E8590C"/>
+    <text x="150" y="222" text-anchor="middle" font-size="15" font-family="Tahoma" fill="#2B2B2B">حرارة منخفضة: حركة بطيئة</text>
+  </g>
+  <g>
+    <rect x="380" y="40" width="180" height="160" rx="10" fill="#fff" stroke="#2B2B2B" stroke-width="3"/>
+    <circle cx="410" cy="70" r="7" fill="#E8590C"/><circle cx="470" cy="60" r="7" fill="#0E7490"/>
+    <circle cx="520" cy="85" r="7" fill="#E8590C"/><circle cx="400" cy="120" r="7" fill="#0E7490"/>
+    <circle cx="450" cy="105" r="7" fill="#E8590C"/><circle cx="510" cy="130" r="7" fill="#0E7490"/>
+    <circle cx="430" cy="165" r="7" fill="#E8590C"/><circle cx="490" cy="180" r="7" fill="#0E7490"/>
+    <circle cx="540" cy="160" r="7" fill="#E8590C"/><circle cx="400" cy="190" r="7" fill="#0E7490"/>
+    <path d="M395 55 l12 8 M545 65 l-12 8 M420 140 l12 -8 M520 105 l-12 8" stroke="#F5A524" stroke-width="3"/>
+    <text x="470" y="222" text-anchor="middle" font-size="15" font-family="Tahoma" fill="#2B2B2B">حرارة مرتفعة: حركة سريعة</text>
+  </g>
+</svg>
+<figcaption>في الحرارة المرتفعة تتحرك الجزيئات أسرع، فتزداد فرص التصادم الفعّال.</figcaption></figure>
+
+<h2 class="sec">5. تجارب الدرس</h2>
+<div class="card accent"><h4>تجربة 1: الخارصين مع حمض الهيدروكلوريك</h4>
+<p dir="ltr" style="text-align:center;font-weight:bold">Zn + 2HCl → ZnCl2 + H2</p>
+<p>نلاحظ تصاعد فقاعات الهيدروجين. نقيس حجم الغاز كل 10 ثوانٍ ونرسم المنحنى.
+للتسريع: زيادة تركيز الحمض، أو رفع الحرارة، أو استخدام خارصين مسحوق.</p></div>
+<div class="card teal"><h4>تجربة 2: قطعة أم مسحوق؟</h4>
+<p dir="ltr" style="text-align:center;font-weight:bold">CaCO3 + 2HCl → CaCl2 + H2O + CO2</p>
+<p>نفس الكتلة ونفس الحمض، والفرق في مساحة السطح فقط. المسحوق يتفاعل أسرع وينتهي قبل القطعة.</p></div>
+<div class="card amber"><h4>تجربة 3: فوق أكسيد الهيدروجين وأكسيد المنجنيز</h4>
+<p dir="ltr" style="text-align:center;font-weight:bold">2H2O2 → 2H2O + O2</p>
+<p>بدون حفّاز: تحلل بطيء. مع أكسيد المنجنيز: تصاعد سريع للغاز، والحفّاز يبقى دون استهلاك.</p></div>
+
+<h2 class="sec">6. تطبيقات من الحياة</h2>
+<div class="grid g3">
+  <div class="card"><h4>الثلاجة</h4><p>خفض الحرارة يقلل طاقة الحركة، فتبطؤ التفاعلات المسببة لفساد الطعام.</p></div>
+  <div class="card"><h4>حلّة الضغط</h4><p>الضغط يرفع درجة غليان الماء، فيطهو الطعام أسرع.</p></div>
+  <div class="card"><h4>الإنزيمات</h4><p>حفّازات حيوية تسرّع الهضم في دقائق بدلًا من ساعات.</p></div>
+  <div class="card"><h4>الصناعة</h4><p>طحن الخامات ورفع الحرارة والحفّازات تقصّر زمن الإنتاج.</p></div>
+  <div class="card"><h4>الأمان</h4><p>سرعة غير محسوبة قد تعني انفجارًا؛ فالتحكم جزء من السلامة.</p></div>
+  <div class="card"><h4>المطهرات</h4><p>فوق أكسيد الهيدروجين يتحلل بسرعة عند ملامسة الجروح لوجود حفّاز طبيعي.</p></div>
+</div>
+
+<h2 class="sec">7. الخلاصة</h2>
+<div class="note" style="font-size:19px;text-align:center">
+<b>كل ما يزيد فرص التصادم الفعّال… يزيد سرعة التفاعل.</b><br>
+وكل ما يقللها… يقلل السرعة.
+</div>
+<ul class="pts">
+  <li>السرعة = تغير التركيز ÷ الزمن.</li>
+  <li>التفسير: تصادم فعّال يتجاوز طاقة التنشيط.</li>
+  <li>العوامل: طبيعة المواد، مساحة السطح، التركيز، الحرارة، الحفّازات، والضغط للغازات.</li>
+</ul>
+</section>
+  <section class="page" id="page-quiz">
+    <h2 class="sec">اختبار الدرس — 10 أسئلة</h2>
+    <p>اختر الإجابة الصحيحة. سيظهر التفسير مباشرة بعد كل إجابة، وتُحسب درجتك تلقائيًا.</p>
+    <div class="scorebar">
+      <div>أجبت عن: <span class="big" id="q-answered"><bdi dir="ltr">0 / 10</bdi></span></div>
+      <div>الإجابات الصحيحة: <span class="big" id="q-correct">0</span></div>
+      <div>النسبة: <span class="big" id="q-pct">-</span></div>
+      <button class="btn ghost" id="q-reset">إعادة المحاولة</button>
+    </div>
+    <div class="q" data-ans="2">
+  <div class="qtext">1. ما التعريف الصحيح لسرعة التفاعل الكيميائي؟</div>
+  <button class="opt" data-i="0">عدد الذرات في المعادلة الموزونة</button>
+  <button class="opt" data-i="1">كمية المادة الناتجة في نهاية التفاعل</button>
+  <button class="opt" data-i="2">التغير في تركيز المواد المتفاعلة أو الناتجة في وحدة الزمن</button>
+  <button class="opt" data-i="3">درجة حرارة التفاعل عند بدايته</button>
+  <div class="exp">التفسير: سرعة التفاعل تُقاس بمقدار التغير في التركيز خلال وحدة الزمن.</div>
+</div>
+<div class="q" data-ans="3">
+  <div class="qtext">2. ما وحدة قياس سرعة التفاعل؟</div>
+  <button class="opt" data-i="0">لتر / مول</button>
+  <button class="opt" data-i="1">جرام / ثانية</button>
+  <button class="opt" data-i="2">درجة مئوية / ثانية</button>
+  <button class="opt" data-i="3">مول / (لتر × ثانية)</button>
+  <div class="exp">التفسير: الوحدة مشتقة من التركيز (مول/لتر) مقسومًا على الزمن (ثانية).</div>
+</div>
+<div class="q" data-ans="1">
+  <div class="qtext">3. ماذا يحدث لسرعة التفاعل عند رفع درجة الحرارة؟</div>
+  <button class="opt" data-i="0">تقل لأن الجزيئات تتباطأ</button>
+  <button class="opt" data-i="1">تزيد لأن طاقة حركة الجزيئات تزيد</button>
+  <button class="opt" data-i="2">تزيد فقط في التفاعلات الغازية</button>
+  <button class="opt" data-i="3">لا تتأثر لأن كمية المادة ثابتة</button>
+  <div class="exp">التفسير: الحرارة تزيد طاقة الحركة، فتزيد عدد التصادمات التي تتجاوز طاقة التنشيط.</div>
+</div>
+<div class="q" data-ans="2">
+  <div class="qtext">4. لماذا يتفاعل مسحوق الحجر الجيري أسرع من قطعته؟</div>
+  <button class="opt" data-i="0">لأن درجة حرارته أعلى</button>
+  <button class="opt" data-i="1">لأنه يحتوي على شوائب</button>
+  <button class="opt" data-i="2">لأن مساحة السطح المعرّضة للتصادم أكبر</button>
+  <button class="opt" data-i="3">لأن كتلته أكبر</button>
+  <div class="exp">التفسير: تقسيم المادة يزيد المساحة المعرّضة، فتزيد فرص التصادم.</div>
+</div>
+<div class="q" data-ans="1">
+  <div class="qtext">5. ما دور العامل الحفّاز في التفاعل؟</div>
+  <button class="opt" data-i="0">يستهلك في التفاعل</button>
+  <button class="opt" data-i="1">يقلل طاقة التنشيط فتزيد السرعة</button>
+  <button class="opt" data-i="2">يزيد كمية الناتج النهائية</button>
+  <button class="opt" data-i="3">يرفع درجة حرارة التفاعل</button>
+  <div class="exp">التفسير: الحفّاز يخفض الحاجز الطاقي، ولا يُستهلك ولا يغيّر كمية الناتج.</div>
+</div>
+<div class="q" data-ans="2">
+  <div class="qtext">6. هل يُستهلك العامل الحفّاز بعد التفاعل؟</div>
+  <button class="opt" data-i="0">نعم، يتبخر بالكامل</button>
+  <button class="opt" data-i="1">لا، لكنه يفقد فعاليته نهائيًا</button>
+  <button class="opt" data-i="2">لا، يبقى ويمكن استخدامه مرة أخرى</button>
+  <button class="opt" data-i="3">نعم، يتحول إلى ناتج</button>
+  <div class="exp">التفسير: هذه إحدى أهم خصائص الحفّاز: لا يُستهلك في التفاعل.</div>
+</div>
+<div class="q" data-ans="3">
+  <div class="qtext">7. ماذا يحدث عند تخفيف محلول الحمض بالماء؟</div>
+  <button class="opt" data-i="0">تزيد السرعة لأن الماء يزيد التصادم</button>
+  <button class="opt" data-i="1">يتوقف التفاعل تمامًا</button>
+  <button class="opt" data-i="2">لا تتأثر السرعة</button>
+  <button class="opt" data-i="3">تقل سرعة التفاعل لأن التركيز يقل</button>
+  <div class="exp">التفسير: التخفيف يقلل التركيز، فتقل عدد التصادمات في الثانية.</div>
+</div>
+<div class="q" data-ans="1">
+  <div class="qtext">8. ما شرطا التصادم الفعّال؟</div>
+  <button class="opt" data-i="0">لا يشترط شيء</button>
+  <button class="opt" data-i="1">طاقة كافية واتجاه مناسب</button>
+  <button class="opt" data-i="2">طاقة كافية وأي اتجاه</button>
+  <button class="opt" data-i="3">طاقة قليلة واتجاه مناسب</button>
+  <div class="exp">التفسير: لابد من طاقة تساوي أو تزيد على طاقة التنشيط، واتجاه مناسب للجزيئات.</div>
+</div>
+<div class="q" data-ans="2">
+  <div class="qtext">9. في منحنى حجم الغاز مع الزمن، كيف نعرف التفاعل الأسرع؟</div>
+  <button class="opt" data-i="0">الخط الأطول</button>
+  <button class="opt" data-i="1">الخط الذي يبدأ من الصفر فقط</button>
+  <button class="opt" data-i="2">الخط الأكثر ميلًا في بدايته</button>
+  <button class="opt" data-i="3">الخط الأفقي</button>
+  <div class="exp">التفسير: ميل المنحنى في بدايته يعبّر عن السرعة الابتدائية؛ الميل الأكبر يعني سرعة أكبر.</div>
+</div>
+<div class="q" data-ans="3">
+  <div class="qtext">10. لماذا يُحفظ الطعام في الثلاجة؟</div>
+  <button class="opt" data-i="0">لأن البرودة تقتل كل البكتيريا</button>
+  <button class="opt" data-i="1">لأن الحرارة المنخفضة تزيد التركيز</button>
+  <button class="opt" data-i="2">لأن الثلاجة تمنع الأكسجين</button>
+  <button class="opt" data-i="3">لأن خفض الحرارة يبطئ التفاعلات المسببة للفساد</button>
+  <div class="exp">التفسير: التبريد يقلل طاقة حركة الجزيئات فتبطؤ التفاعلات، ومنها تفاعلات الفساد.</div>
+</div>
+    <div class="note" id="q-final" style="display:none;text-align:center;font-size:19px"></div>
+  </section>
+  <section class="page" id="page-game">
+    <h2 class="sec">لعبة: سرّع أم أبطئ؟</h2>
+    <p>تظهر بطاقة على الشاشة، وصنّفها: هل تزيد سرعة التفاعل أم تقللها؟ لديك 60 ثانية.</p>
+    
+<div class="gwrap">
+  <div class="ghud">
+    <div>النقاط: <span class="v" id="g-score">0</span></div>
+    <div>المتتالية: <span class="v" id="g-streak">0</span></div>
+    <div>الوقت المتبقي (ثانية): <span class="v" id="g-time">60</span></div>
+  </div>
+  <div class="gbar"><i id="g-bar"></i></div>
+  <div class="gcard" id="g-card">اضغط «ابدأ اللعبة»</div>
+  <div class="gbtns">
+    <button class="up" id="g-up" disabled>يزيد سرعة التفاعل</button>
+    <button class="down" id="g-down" disabled>يقلل سرعة التفاعل</button>
+  </div>
+  <div class="gmsg" id="g-msg"></div>
+  <div style="text-align:center;margin-top:14px"><button class="btn" id="g-start">ابدأ اللعبة</button></div>
+  <div class="note" id="g-end" style="display:none;text-align:center"></div>
+</div>
+
+  </section>
+</div>
+
+<footer class="bottom">
+  <div class="wrap">حزمة تعليمية رقمية — مقرر الكمبيوتر في التعليم &nbsp;•&nbsp; تعمل هذه الصفحة دون اتصال بالإنترنت</div>
+</footer>
+
+<script>
+function showTab(id){
+  document.querySelectorAll('section.page').forEach(function(s){s.classList.remove('active');});
+  document.querySelectorAll('nav.tabs button').forEach(function(b){b.classList.remove('active');});
+  var page=document.getElementById(id);
+  if(page) page.classList.add('active');
+  var btn=document.querySelector('nav.tabs button[data-tab="'+id+'"]');
+  if(btn) btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='page-game' && window.__gameInit) window.__gameInit();
+}
+
+
+(function(){
+  var total=document.querySelectorAll('.q').length, answered=0, correct=0;
+  function refresh(){
+    document.getElementById('q-answered').innerHTML='<bdi dir="ltr">'+answered+' / '+total+'</bdi>';
+    document.getElementById('q-correct').textContent=correct;
+    var pct=total?Math.round(correct*100/answered):0;
+    document.getElementById('q-pct').textContent=answered?pct+'%':'-';
+    if(answered===total){
+      var box=document.getElementById('q-final');
+      box.style.display='block';
+      box.textContent='انتهيت! نتيجتك '+correct+' من '+total+' — '+(correct>=7?'ممتاز، أتقنت الدرس.':'راجع العوامل المؤثرة وأعد المحاولة.');
+    }
+  }
+  document.querySelectorAll('.q').forEach(function(q){
+    var ans=parseInt(q.getAttribute('data-ans'),10);
+    q.querySelectorAll('.opt').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(q.getAttribute('data-done'))return;
+        q.setAttribute('data-done','1');
+        var i=parseInt(b.getAttribute('data-i'),10);
+        q.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});
+        if(i===ans){b.classList.add('correct');correct++;}
+        else{b.classList.add('wrong');q.querySelectorAll('.opt')[ans].classList.add('correct');}
+        q.querySelector('.exp').classList.add('show');
+        answered++;refresh();
+      });
+    });
+  });
+  var r=document.getElementById('q-reset');
+  if(r) r.addEventListener('click',function(){
+    answered=0;correct=0;
+    document.querySelectorAll('.q').forEach(function(q){
+      q.removeAttribute('data-done');
+      q.querySelectorAll('.opt').forEach(function(x){x.classList.remove('correct','wrong');x.disabled=false;});
+      q.querySelector('.exp').classList.remove('show');
+    });
+    document.getElementById('q-final').style.display='none';
+    refresh();
+  });
+  refresh();
+})();
+
+(function(){
+  var CARDS=[[["رفع درجة الحرارة",1,"الحرارة تزيد طاقة الحركة والتصادمات الفعّالة."],["تبريد المحلول",-1,"خفض الحرارة يقلل طاقة الحركة فيقل عدد التصادمات الفعّالة."],["سحق المادة الصلبة",1,"المسحوق يزيد مساحة السطح المعرّضة للتفاعل."],["استخدام قطعة كبيرة بدل المسحوق",-1,"المساحة المعرّضة تقل فتقل السرعة."],["إضافة عامل حفّاز",1,"الحفّاز يقلل طاقة التنشيط."],["إزالة العامل الحفّاز",-1,"بدون حفّاز يبقى الحاجز الطاقي مرتفعًا."],["زيادة تركيز الحمض",1,"تركيز أعلى يعني جزيئات أكثر في الحجم نفسه."],["تخفيف المحلول بالماء",-1,"التخفيف يقلل التركيز فتقل التصادمات."],["زيادة الضغط على غاز",1,"تقليل الحجم يرفع التركيز ويزيد التصادمات."],["تقليل ضغط الغاز",-1,"الحجم يزيد والتركيز يقل."],["تسخين الخليط",1,"نفس أثر رفع درجة الحرارة."],["وضع الخليط في حمّام ثلج",-1,"تبريد يقلل طاقة الحركة."],["طحن الخام قبل استخلاص الفلز",1,"زيادة مساحة السطح تقصّر زمن التفاعل."],["استخدام حمض مخفف جدًا",-1,"التركيز المنخفض يبطئ التفاعل."]]];
+  var DUR=60, timer=null, left=DUR, score=0, streak=0, idx=0, running=false, deck=[];
+  var elCard=document.getElementById('g-card'), elScore=document.getElementById('g-score'),
+      elStreak=document.getElementById('g-streak'), elTime=document.getElementById('g-time'),
+      elMsg=document.getElementById('g-msg'), elBar=document.getElementById('g-bar'),
+      bUp=document.getElementById('g-up'), bDown=document.getElementById('g-down'),
+      bStart=document.getElementById('g-start'), elEnd=document.getElementById('g-end');
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function nextCard(){
+    if(idx>=deck.length){deck=shuffle(CARDS.slice());idx=0;}
+    var c=deck[idx++];
+    elCard.textContent=c[0];
+    elCard.setAttribute('data-dir',c[1]);
+    elCard.setAttribute('data-exp',c[2]);
+  }
+  function tick(){
+    left--; elTime.textContent=left;
+    elBar.style.width=Math.max(0,left*100/DUR)+'%';
+    if(left<=0){endGame();}
+  }
+  function endGame(){
+    running=false; clearInterval(timer);
+    bUp.disabled=true; bDown.disabled=true;
+    elCard.textContent='انتهى الوقت!';
+    elEnd.style.display='block';
+    elEnd.innerHTML='نتيجتك: <b>'+score+'</b> نقطة في '+DUR+' ثانية.'+
+      (score>=120?' أداء ممتاز.':score>=70?' أداء جيد، واصل.':' راجع العوامل وحاول مرة أخرى.');
+  }
+  function answer(dir){
+    if(!running)return;
+    var c=parseInt(elCard.getAttribute('data-dir'),10);
+    if(dir===c){
+      streak++; score+=10+(streak>=3?5:0);
+      elMsg.className='gmsg ok'; elMsg.textContent='صح: '+elCard.getAttribute('data-exp');
+    }else{
+      streak=0; score=Math.max(0,score-5);
+      elMsg.className='gmsg no'; elMsg.textContent='خطأ: '+elCard.getAttribute('data-exp');
+    }
+    elScore.textContent=score; elStreak.textContent=streak;
+    nextCard();
+  }
+  function start(){
+    score=0;streak=0;left=DUR;idx=0;running=true;
+    deck=shuffle(CARDS.slice());
+    elScore.textContent='0';elStreak.textContent='0';elTime.textContent=DUR;
+    elBar.style.width='100%';elMsg.textContent='';elEnd.style.display='none';
+    bUp.disabled=false;bDown.disabled=false;
+    nextCard();
+    clearInterval(timer); timer=setInterval(tick,1000);
+  }
+  window.__gameInit=function(){ if(!running){ elCard.textContent='اضغط «ابدأ اللعبة»'; } };
+  bUp.addEventListener('click',function(){answer(1);});
+  bDown.addEventListener('click',function(){answer(-1);});
+  bStart.addEventListener('click',start);
+  elCard.textContent='اضغط «ابدأ اللعبة»';
+})();
+</script>
+</body>
+</html>
